@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TikTok Analytics | INSTIKI</title>
+
+    <!-- Library untuk membuat grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Memanggil file CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          TikTok Analytics
+          <span>INSTIKI CONTENT DASHBOARD</span>
+        </div>
+
+        <nav>
+          <button class="active" data-page="dashboard">
+            ▦ &nbsp; Dashboard
+          </button>
+          <button data-page="performance">＋ &nbsp; Input Performa</button>
+          <button data-page="comments">☷ &nbsp; Analisis Komentar</button>
+          <button data-page="insights">✧ &nbsp; Audience Insight</button>
+        </nav>
+      </aside>
+
+      <main>
+        <header>
+          <div>
+            <h1 id="heading">Dashboard Overview</h1>
+            <div class="muted">
+              Analisis performa konten promosi kampus di TikTok
+            </div>
+          </div>
+          <span class="status">● Data manual</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+          <div class="card">
+            <b id="videoTitle">Konten Promosi INSTIKI</b>
+            <div class="muted">TikTok · Video kampus</div>
+          </div>
+
+          <div class="cards">
+            <div class="card metric">
+              <small>Total Views</small>
+              <strong id="viewsVal">0</strong>
+            </div>
+            <div class="card metric">
+              <small>Total Likes</small>
+              <strong id="likesVal">0</strong>
+            </div>
+            <div class="card metric">
+              <small>Komentar tercatat</small>
+              <strong id="commentsVal">0</strong>
+            </div>
+            <div class="card metric">
+              <small>Engagement Rate</small>
+              <strong id="erVal">0%</strong>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="panel">
+              <h2>Performa Interaksi</h2>
+              <p>Perbandingan jumlah interaksi</p>
+              <div class="chart">
+                <canvas id="performanceChart"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Kategori Komentar</h2>
+              <p>Topik yang dibahas audiens</p>
+              <div class="chart">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Ringkasan Analisis</h2>
+            <p>Insight berdasarkan data yang kamu masukkan</p>
+            <div id="summary">
+              <div class="empty">
+                Masukkan data untuk menampilkan ringkasan.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INPUT PERFORMA -->
+        <section id="performance" class="page">
+          <div class="panel">
+            <h2>Input Data Performa TikTok</h2>
+            <p>Isi sesuai angka yang terlihat di TikTok Analytics.</p>
+
+            <div class="formgrid">
+              <div class="field full">
+                <label>Nama / judul konten</label>
+                <input
+                  id="pTitle"
+                  placeholder="Contoh: Beauty and a Beat — Campus Tour INSTIKI"
+                />
+              </div>
+
+              <div class="field">
+                <label>Views</label>
+                <input id="pViews" type="number" min="0" placeholder="5000" />
+              </div>
+
+              <div class="field">
+                <label>Likes</label>
+                <input id="pLikes" type="number" min="0" placeholder="350" />
+              </div>
+
+              <div class="field">
+                <label>Total komentar</label>
+                <input id="pComments" type="number" min="0" placeholder="45" />
+              </div>
+
+              <div class="field">
+                <label>Shares</label>
+                <input id="pShares" type="number" min="0" placeholder="80" />
+              </div>
+
+              <div class="field">
+                <label>Favorites / disimpan</label>
+                <input id="pSaves" type="number" min="0" placeholder="60" />
+              </div>
+
+              <div class="field">
+                <label>Tanggal unggah</label>
+                <input id="pDate" type="date" />
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="savePerformance">Simpan data</button>
+              <button class="light" id="clearPerformance">Kosongkan</button>
+            </div>
+
+            <div class="note">
+              Rumus ER = (likes + komentar + shares + favorites) ÷ views × 100%.
+              Jika views = 0, ER ditampilkan 0%.
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALISIS KOMENTAR -->
+        <section id="comments" class="page">
+          <div class="panel">
+            <h2>Tambah Komentar</h2>
+            <p>Masukkan komentar lalu pilih kategori dan sentimennya.</p>
+
+            <div class="formgrid">
+              <div class="field full">
+                <label>Teks komentar</label>
+                <textarea
+                  id="commentText"
+                  placeholder="Contoh: Kampusnya bagus banget!"
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label>Kategori komentar</label>
+                <select id="category">
+                  <option>Apresiasi kampus</option>
+                  <option>Apresiasi kreator</option>
+                  <option>Dukungan dan motivasi</option>
+                  <option>Pertanyaan / informasi</option>
+                  <option>Kritik / saran</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Sentimen</label>
+                <select id="sentiment">
+                  <option>Positif</option>
+                  <option>Netral</option>
+                  <option>Negatif</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="addComment">Tambah komentar</button>
+              <button class="light" id="exportCSV">Ekspor komentar CSV</button>
+            </div>
+
+            <div class="note">
+              Kategori = topik komentar. Sentimen = nada respons. Contoh:
+              “Kampusnya bagus!” → Apresiasi kampus + Positif.
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 15px">
+            <h2>Daftar Komentar</h2>
+            <p id="commentTotal">0 komentar</p>
+
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Komentar</th>
+                    <th>Kategori</th>
+                    <th>Sentimen</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="commentRows">
+                  <tr>
+                    <td colspan="4" class="empty">Belum ada komentar.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- AUDIENCE INSIGHT -->
+        <section id="insights" class="page">
+          <div class="grid2">
+            <div class="panel">
+              <h2>Sentimen Audiens</h2>
+              <p>Positif, netral, dan negatif</p>
+              <div class="chart">
+                <canvas id="sentimentChart"></canvas>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Kategori Komentar</h2>
+              <p>Topik komentar audiens</p>
+              <div class="chart">
+                <canvas id="insightCategoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Kesimpulan dan Rekomendasi</h2>
+            <p>Ringkasan otomatis untuk membantu evaluasi konten.</p>
+            <div id="insightSummary"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Memanggil file JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
